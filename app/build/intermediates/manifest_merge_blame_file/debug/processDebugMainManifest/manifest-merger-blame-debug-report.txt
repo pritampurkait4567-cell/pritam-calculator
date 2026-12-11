@@ -1,0 +1,42 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.pritam.calculator"
+4    android:versionCode="1"
+5    android:versionName="1.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="23"
+9        android:targetSdkVersion="35" />
+10
+11    <application
+11-->/data/data/com.termux/files/home/PritamCalculator/app/src/main/AndroidManifest.xml:2:5-15:19
+12        android:debuggable="true"
+13        android:extractNativeLibs="false"
+14        android:hardwareAccelerated="true"
+14-->/data/data/com.termux/files/home/PritamCalculator/app/src/main/AndroidManifest.xml:6:9-43
+15        android:label="PRITAM CALCULATOR"
+15-->/data/data/com.termux/files/home/PritamCalculator/app/src/main/AndroidManifest.xml:4:9-42
+16        android:theme="@android:style/Theme.Material.NoActionBar"
+16-->/data/data/com.termux/files/home/PritamCalculator/app/src/main/AndroidManifest.xml:3:9-66
+17        android:usesCleartextTraffic="true" >
+17-->/data/data/com.termux/files/home/PritamCalculator/app/src/main/AndroidManifest.xml:5:9-44
+18        <activity
+18-->/data/data/com.termux/files/home/PritamCalculator/app/src/main/AndroidManifest.xml:7:9-14:20
+19            android:name="com.pritam.calculator.MainActivity"
+19-->/data/data/com.termux/files/home/PritamCalculator/app/src/main/AndroidManifest.xml:8:13-41
+20            android:exported="true" >
+20-->/data/data/com.termux/files/home/PritamCalculator/app/src/main/AndroidManifest.xml:9:13-36
+21            <intent-filter>
+21-->/data/data/com.termux/files/home/PritamCalculator/app/src/main/AndroidManifest.xml:10:13-13:29
+22                <action android:name="android.intent.action.MAIN" />
+22-->/data/data/com.termux/files/home/PritamCalculator/app/src/main/AndroidManifest.xml:11:17-68
+22-->/data/data/com.termux/files/home/PritamCalculator/app/src/main/AndroidManifest.xml:11:25-66
+23
+24                <category android:name="android.intent.category.LAUNCHER" />
+24-->/data/data/com.termux/files/home/PritamCalculator/app/src/main/AndroidManifest.xml:12:17-76
+24-->/data/data/com.termux/files/home/PritamCalculator/app/src/main/AndroidManifest.xml:12:27-74
+25            </intent-filter>
+26        </activity>
+27    </application>
+28
+29</manifest>

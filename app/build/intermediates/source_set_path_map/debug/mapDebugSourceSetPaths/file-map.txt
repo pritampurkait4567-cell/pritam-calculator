@@ -1,0 +1,7 @@
+com.pritam.calculator.app-pngs-0 /data/data/com.termux/files/home/PritamCalculator/app/build/generated/res/pngs/debug
+com.pritam.calculator.app-resValues-1 /data/data/com.termux/files/home/PritamCalculator/app/build/generated/res/resValues/debug
+com.pritam.calculator.app-packageDebugResources-2 /data/data/com.termux/files/home/PritamCalculator/app/build/intermediates/incremental/debug/packageDebugResources/merged.dir
+com.pritam.calculator.app-packageDebugResources-3 /data/data/com.termux/files/home/PritamCalculator/app/build/intermediates/incremental/debug/packageDebugResources/stripped.dir
+com.pritam.calculator.app-debug-4 /data/data/com.termux/files/home/PritamCalculator/app/build/intermediates/merged_res/debug/mergeDebugResources
+com.pritam.calculator.app-debug-5 /data/data/com.termux/files/home/PritamCalculator/app/src/debug/res
+com.pritam.calculator.app-main-6 /data/data/com.termux/files/home/PritamCalculator/app/src/main/res

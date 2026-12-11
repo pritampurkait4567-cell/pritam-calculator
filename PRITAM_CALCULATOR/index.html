@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#05070c"><title>PRITAM CALCULATOR</title>
+<style>
+:root{--bg:#05070c;--panel:#0a101a;--pink:#ff2eae;--cyan:#00eaff;--green:#7cff00;--red:#ff3155;--text:#edf8ff;--muted:#8295a8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#10213a 0, var(--bg) 52%);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif;min-height:100vh;padding:12px}
+.app{max-width:520px;margin:auto;border:1px solid #ff2eae88;border-radius:24px;box-shadow:0 0 22px #ff2eae22,inset 0 0 24px #00eaff0a;padding:14px;background:#05070ce8}
+header{text-align:center;padding:12px 5px 18px;border-bottom:1px solid #1c3446}
+.logo{font-size:12px;color:var(--cyan);letter-spacing:4px}.brand{font-weight:950;font-size:clamp(27px,8vw,42px);letter-spacing:1px;text-shadow:0 0 12px #ff2eae66}.brand span{color:var(--pink)}.tag{color:var(--muted);font-size:11px;letter-spacing:2px}
+.toolbar{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin:12px 0}.chip,.tab{border:1px solid #234458;background:#09121c;color:#9defff;padding:9px 12px;border-radius:12px;font-weight:700;font-size:12px}.chip.active{border-color:var(--green);color:var(--green);box-shadow:0 0 10px #7cff0022}
+.display{background:#030609;border:1px solid #00eaff66;border-radius:17px;padding:15px;margin:12px 0;min-height:126px;box-shadow:inset 0 0 18px #00eaff0b}.expr{width:100%;border:0;background:transparent;color:#8ea6b9;text-align:right;font-size:20px;outline:none}.result{text-align:right;font-size:clamp(32px,10vw,48px);font-weight:800;color:var(--green);overflow-wrap:anywhere;min-height:58px;text-shadow:0 0 12px #7cff0033}.mini{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.key{min-height:57px;border-radius:15px;border:1px solid #263b51;background:linear-gradient(145deg,#101a29,#070b12);color:white;font-size:22px;font-weight:750;box-shadow:0 4px 0 #020408;touch-action:manipulation}.key:active{transform:translateY(2px);box-shadow:0 1px 0 #020408;filter:brightness(1.4)}.key.op{color:var(--cyan);border-color:#00eaff66}.key.fn{font-size:15px;color:#ff7bd0;border-color:#ff2eae66}.key.danger{color:var(--red)}.key.eq{background:linear-gradient(135deg,#ff2eae,#9b146b);border-color:#ff9de0;color:white;box-shadow:0 0 15px #ff2eae33}.key.zero{grid-column:span 2}
+.tabs{display:flex;gap:7px;overflow:auto;margin:15px 0}.tab{white-space:nowrap}.tab.selected{border-color:var(--pink);color:white;background:#39122e}
+.panel{display:none;border:1px solid #1e3c50;border-radius:16px;padding:12px;margin-top:12px;background:#080e16}.panel.show{display:block}.panel h3{margin:3px 0 12px;color:var(--cyan);font-size:14px}.list{max-height:220px;overflow:auto}.history-row{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #152330;padding:9px 0;font-size:13px}.history-row button{background:#111c29;color:var(--green);border:1px solid #29485b;border-radius:8px;padding:5px}
+.tools{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.tool{padding:11px;background:#0b1520;border:1px solid #214354;color:#dffaff;border-radius:12px}.tool input,.tool select{max-width:100%;margin-top:6px;background:#03070c;color:white;border:1px solid #345;border-radius:8px;padding:8px}
+footer{text-align:center;color:#60788a;font-size:10px;letter-spacing:1px;margin:17px 0 5px}
+@media(min-width:480px){.key{min-height:62px}}
+</style></head>
+<body><main class="app">
+<header><div class="logo">⚡ PRITAM MODS ⚡</div><div class="brand">PRITAM <span>CALCULATOR</span></div><div class="tag">FAST · SMART · HACKER STYLE</div></header>
+<div class="toolbar"><button class="chip active" id="sound">🔊 Sound ON</button><button class="chip" id="vibe">📳 Haptic</button><button class="chip" id="deg">DEG</button><button class="chip" id="theme">🎨 Theme</button></div>
+<div class="display"><input class="expr" id="expr" aria-label="Expression" placeholder="Enter expression…" autocomplete="off"><div class="result" id="result">0</div><div class="mini"><span id="mode">STANDARD MODE</span><button class="chip" style="padding:4px 8px" id="copy">COPY RESULT</button></div></div>
+<div class="tabs"><button class="tab selected" data-panel="basic">Basic</button><button class="tab" data-panel="science">Scientific</button><button class="tab" data-panel="programmer">Programmer</button><button class="tab" data-panel="history">History</button><button class="tab" data-panel="tools">Tools</button></div>
+<section class="panel show" id="basic"><div class="grid" id="basicgrid"></div></section>
+<section class="panel" id="science"><h3>SCIENTIFIC FUNCTIONS</h3><div class="grid" id="scigrid"></div></section>
+<section class="panel" id="programmer"><h3>PROGRAMMER · INTEGER BASES</h3><div class="tools"><label class="tool">Decimal<input id="dec" type="number" value="255"></label><label class="tool">HEX<input id="hex" readonly></label><label class="tool">Binary<input id="bin" readonly></label><label class="tool">Octal<input id="oct" readonly></label></div></section>
+<section class="panel" id="history"><h3>RECENT CALCULATIONS</h3><div class="list" id="histlist">No calculations yet.</div><button class="chip" id="clearhist">Clear history</button></section>
+<section class="panel" id="tools"><h3>QUICK CONVERTERS</h3><div class="tools">
+<label class="tool">GST calculator (%)<input id="gstRate" type="number" value="18"><input id="gstBase" type="number" value="1000"><button class="chip" id="gstgo">Calculate GST</button><div id="gstout"></div></label>
+<label class="tool">BMI calculator<input id="weight" type="number" placeholder="Weight kg"><input id="height" type="number" placeholder="Height cm"><button class="chip" id="bmigo">Calculate BMI</button><div id="bmiout"></div></label>
+<label class="tool">Unit conversion<select id="unit"><option value="km-mi">Kilometres → Miles</option><option value="mi-km">Miles → Kilometres</option><option value="c-f">°C → °F</option><option value="f-c">°F → °C</option><option value="kg-lb">Kilograms → Pounds</option><option value="lb-kg">Pounds → Kilograms</option></select><input id="unitval" type="number" value="1"><div id="unitout"></div></label>
+<label class="tool">Date difference<input id="date1" type="date"><input id="date2" type="date"><button class="chip" id="datego">Calculate days</button><div id="dateout"></div></label>
+</div></section>
+<footer>PRITAM CALCULATOR · OFFLINE FIRST · v1.0.0</footer>
+</main>
+<script>
+(()=> {
+const $=id=>document.getElementById(id);let sound=true,haptic=false,deg=true,alt=false,last=0,history=[];
+const basic=[['AC','danger','clear'],['DEL','danger','del'],['%','fn','percent'],['÷','op','/'],['7','','7'],['8','','8'],['9','','9'],['×','op','*'],['4','','4'],['5','','5'],['6','','6'],['−','op','-'],['1','','1'],['2','','2'],['3','','3'],['+','op','+'],['0','zero','0'],['.','','.'],['Ans','fn','ans'],['=','eq','equals']];
+const sci=[['sin','fn','sin('],['cos','fn','cos('],['tan','fn','tan('],['√','fn','sqrt('],['asin','fn','asin('],['acos','fn','acos('],['atan','fn','atan('],['x²','fn','^2'],['log','fn','log('],['ln','fn','ln('],['π','fn','pi'],['e','fn','e'],['n!','fn','fact('],['^','op','^'],['(', 'op','('],[')','op',')'],['±','fn','neg']];
+function build(arr,id){$(id).innerHTML='';arr.forEach(([label,cls,val])=>{let b=document.createElement('button');b.className='key '+cls;b.textContent=label;b.onclick=()=>press(val);$(id).append(b)})}build(basic,'basicgrid');build(sci,'scigrid');
+let audioCtx=null;
+function beep(){if(!sound)return;try{let C=window.AudioContext||window.webkitAudioContext;if(!C)return;audioCtx=audioCtx||new C();if(audioCtx.state==='suspended')audioCtx.resume();let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='square';o.frequency.setValueAtTime(alt?740:560,audioCtx.currentTime);o.frequency.exponentialRampToValueAtTime(alt?420:330,audioCtx.currentTime+.045);g.gain.setValueAtTime(.045,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.075);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.08)}catch{}}
+function buzz(){if(haptic&&navigator.vibrate)navigator.vibrate(12)}
+// One audible click for any interactive control in the app, including tabs/settings.
+document.addEventListener('click',e=>{if(e.target.closest('button') && !e.target.closest('.key'))beep();});
+function press(v){beep();buzz();let e=$('expr');if(v==='clear'){e.value='';$('result').textContent='0';return}if(v==='del'){e.value=e.value.slice(0,-1);preview();return}if(v==='equals'){calculate();return}if(v==='percent'){e.value+='%' ;preview();return}if(v==='ans'){e.value+=String(last);preview();return}if(v==='neg'){e.value+='(-';preview();return}e.value+=v;preview()}
+function safeEval(src){let s=src.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/\bpi\b/gi,'Math.PI').replace(/\be\b/g,'Math.E').replace(/(\d+(?:\.\d+)?)%/g,'($1/100)').replace(/\^/g,'**');
+s=s.replace(/(sin|cos|tan|asin|acos|atan)\(/g,(_,f)=>'Math.'+f+'(').replace(/sqrt\(/g,'Math.sqrt(').replace(/log\(/g,'Math.log10(').replace(/ln\(/g,'Math.log(');
+if(/[A-Za-z]/.test(s.replace(/Math/g,''))||/[^0-9+\-*/().%\sMathPIE]/.test(s))throw Error('Invalid expression');
+if(!/^[0-9+\-*/().\s%]*$/.test(s.replace(/Math\.(PI|E|sin|cos|tan|asin|acos|atan|sqrt|log10|log)/g,'')))throw Error('Invalid');
+s=s.replace(/Math\.(sin|cos|tan|asin|acos|atan)\(([^()]*)\)/g,(_,f,x)=>`Math.${f}(${deg?`(${x})*Math.PI/180`:x})`);
+if(/Math\.(sin|cos|tan|asin|acos|atan|sqrt|log10|log)\(/.test(s)===false&&/[A-Za-z]/.test(s.replace(/Math\.(PI|E)/g,'')))throw Error('Invalid');
+if(!/^[\d+\-*/().\s%]*$/.test(s.replace(/Math\.(PI|E)/g,'').replace(/Math\.(sin|cos|tan|asin|acos|atan|sqrt|log10|log)\(/g,'').replace(/Math/g,'')))throw Error('Invalid');
+let result=Function('"use strict";return ('+s+')')();if(!Number.isFinite(result))throw Error('Math error');return result}
+function preview(){let v=$('expr').value;if(!v){$('result').textContent='0';return}try{$('result').textContent=fmt(safeEval(v))}catch{$('result').textContent='…'}}
+function fmt(n){return Number(n.toPrecision(12)).toString()}
+function calculate(){try{let input=$('expr').value;if(!input.trim())return;let val=safeEval(input);last=val;$('result').textContent=fmt(val);history.unshift({input,result:fmt(val)});history=history.slice(0,40);renderHistory()}catch{$('result').textContent='ERROR'}}
+function renderHistory(){let l=$('histlist');l.innerHTML='';if(!history.length){l.textContent='No calculations yet.';return}history.forEach(h=>{let row=document.createElement('div');row.className='history-row';let span=document.createElement('span');span.textContent=h.input+' = '+h.result;let b=document.createElement('button');b.textContent='Use';b.onclick=()=>{$('expr').value=h.input;preview()};row.append(span,b);l.append(row)})}
+$('expr').addEventListener('input',preview);$('expr').addEventListener('keydown',e=>{if(/^[0-9.+\-*/()%]$/.test(e.key)||e.key==='Backspace'||e.key==='Enter')beep();if(e.key==='Enter'){e.preventDefault();calculate()}if(e.key==='Escape')press('clear')});
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('selected',x===t));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('show',p.id===t.dataset.panel));$('mode').textContent=t.textContent.toUpperCase()+' MODE';beep()});
+$('sound').onclick=()=>{sound=!sound;$('sound').textContent=sound?'🔊 Sound ON':'🔇 Sound OFF';$('sound').classList.toggle('active',sound);beep()};
+$('vibe').onclick=()=>{haptic=!haptic;$('vibe').classList.toggle('active',haptic);$('vibe').textContent=haptic?'📳 Haptic ON':'📳 Haptic';buzz()};
+$('deg').onclick=()=>{deg=!deg;$('deg').textContent=deg?'DEG':'RAD';$('deg').classList.toggle('active',deg);preview()};
+$('theme').onclick=()=>{alt=!alt;document.documentElement.style.setProperty('--pink',alt?'#ff3155':'#ff2eae');document.documentElement.style.setProperty('--cyan',alt?'#7cff00':'#00eaff');beep()};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('result').textContent);$('copy').textContent='COPIED!';setTimeout(()=>$('copy').textContent='COPY RESULT',900)}catch{$('copy').textContent='Select result to copy'}};
+$('clearhist').onclick=()=>{history=[];renderHistory()};
+$('dec').oninput=()=>{let n=Number($('dec').value)||0;$('hex').value=Math.trunc(n).toString(16).toUpperCase();$('bin').value=Math.trunc(n).toString(2);$('oct').value=Math.trunc(n).toString(8)};$('dec').dispatchEvent(new Event('input'));
+$('gstgo').onclick=()=>{let b=+$('gstBase').value,r=+$('gstRate').value;$('gstout').textContent=`GST: ${fmt(b*r/100)} · Total: ${fmt(b*(1+r/100))}`};
+$('bmigo').onclick=()=>{let w=+$('weight').value,h=+$('height').value/100;$('bmiout').textContent=w>0&&h>0?'BMI: '+fmt(w/(h*h)):'Enter valid values'};
+$('unitval').oninput=$('unit').onchange=()=>{let v=+$('unitval').value,k=$('unit').value,f={'km-mi':v*.621371,'mi-km':v/0.621371,'c-f':v*9/5+32,'f-c':(v-32)*5/9,'kg-lb':v*2.20462,'lb-kg':v/2.20462};$('unitout').textContent=fmt(f[k])};$('unitval').dispatchEvent(new Event('input'));
+$('datego').onclick=()=>{let a=new Date($('date1').value),b=new Date($('date2').value);$('dateout').textContent=!isNaN(a)&&!isNaN(b)?Math.abs(Math.round((b-a)/86400000))+' days':'Select both dates'};
+})();
+</script></body></html>
