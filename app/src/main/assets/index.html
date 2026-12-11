@@ -47,7 +47,89 @@ footer{text-align:center;color:#60788a;font-size:10px;letter-spacing:1px;margin:
 .tool { padding: 8px !important; }
 footer { margin: 9px 0 4px !important; }
 
-</style></head>
+
+/* PRITAM MATRIX THEME */
+:root {
+ --bg:#020703;
+ --panel:#06120a;
+ --pink:#00ff66;
+ --cyan:#39ff14;
+ --green:#7cff00;
+ --red:#ff3155;
+ --text:#eaffea;
+ --muted:#80a88a;
+}
+body {
+ background:
+  radial-gradient(ellipse at 50% 0,#12351a 0,transparent 55%),
+  repeating-linear-gradient(0deg,#00ff6608 0px,#00ff6608 1px,transparent 1px,transparent 4px),
+  #020703 !important;
+}
+.app {
+ border:1px solid #39ff1488 !important;
+ background:linear-gradient(145deg,#06120af2,#020703f5) !important;
+ box-shadow:0 0 25px #39ff1430,inset 0 0 30px #00ff660c !important;
+}
+header { border-bottom-color:#39ff1466 !important; }
+.brand {
+ color:#eaffea !important;
+ text-shadow:0 0 8px #39ff14,0 0 22px #00ff6688 !important;
+}
+.brand span { color:#39ff14 !important; }
+.logo {
+ color:#7cff00 !important;
+ text-shadow:0 0 12px #39ff14;
+}
+.tag { color:#9aff9a !important; }
+.chip,.tab {
+ background:linear-gradient(145deg,#091b0c,#030804) !important;
+ border-color:#39ff1466 !important;
+ color:#baffba !important;
+ box-shadow:0 0 8px #39ff1410;
+}
+.chip.active,.tab.selected {
+ background:#123018 !important;
+ border-color:#7cff00 !important;
+ color:#caff70 !important;
+ box-shadow:0 0 13px #39ff1444 !important;
+}
+.display {
+ background:linear-gradient(145deg,#020803,#06140a) !important;
+ border-color:#39ff14 !important;
+ box-shadow:inset 0 0 25px #39ff1418,0 0 12px #39ff1422 !important;
+}
+.result {
+ color:#7cff00 !important;
+ text-shadow:0 0 14px #39ff1477 !important;
+}
+.key {
+ background:linear-gradient(145deg,#102016,#030804) !important;
+ border-color:#24552b !important;
+ box-shadow:0 4px 0 #010301,0 0 8px #39ff1412 !important;
+}
+.key.op { color:#7cff00 !important;border-color:#39ff1488 !important; }
+.key.fn { color:#9aff9a !important;border-color:#00ff6677 !important; }
+.key.eq {
+ background:linear-gradient(135deg,#39ff14,#087b24) !important;
+ border-color:#aaff88 !important;
+ color:#001b05 !important;
+ box-shadow:0 0 18px #39ff1466 !important;
+}
+.panel {
+ background:#040b06 !important;
+ border-color:#39ff1455 !important;
+}
+.panel h3 { color:#7cff00 !important; }
+.tool { background:#07130a !important;border-color:#24552b !important; }
+footer { color:#7caf7c !important; }
+header::before {
+ content:"👑";
+ display:block;
+ font-size:42px;
+ margin:0 auto 5px;
+ filter:drop-shadow(0 0 12px #39ff14);
+}
+\n</style></head>
 <body><main class="app">
 <header><div class="logo">⚡ PRITAM MODS ⚡</div><div class="brand">PRITAM <span>CALCULATOR</span></div><div class="tag">FAST · SMART · HACKER STYLE</div></header>
 <div class="toolbar"><button class="chip active" id="sound">🔊 Sound ON</button><button class="chip" id="vibe">📳 Haptic</button><button class="chip" id="deg">DEG</button><button class="chip" id="theme">🎨 Theme</button></div>
