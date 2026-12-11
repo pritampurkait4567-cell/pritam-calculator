@@ -17,6 +17,36 @@ header{text-align:center;padding:12px 5px 18px;border-bottom:1px solid #1c3446}
 .tools{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.tool{padding:11px;background:#0b1520;border:1px solid #214354;color:#dffaff;border-radius:12px}.tool input,.tool select{max-width:100%;margin-top:6px;background:#03070c;color:white;border:1px solid #345;border-radius:8px;padding:8px}
 footer{text-align:center;color:#60788a;font-size:10px;letter-spacing:1px;margin:17px 0 5px}
 @media(min-width:480px){.key{min-height:62px}}
+
+/* PRITAM COMPACT UI */
+.display {
+  padding: 9px !important;
+  margin: 8px 0 !important;
+  min-height: 98px !important;
+}
+.result {
+  font-size: clamp(28px, 8vw, 40px) !important;
+  min-height: 42px !important;
+}
+.grid { gap: 6px !important; }
+.key {
+  min-height: 47px !important;
+  border-radius: 12px !important;
+  box-shadow: 0 3px 0 #020408 !important;
+}
+.tabs { gap: 5px !important; margin: 9px 0 !important; }
+.chip, .tab { padding: 7px 9px !important; }
+.toolbar { gap: 5px !important; margin: 8px 0 !important; }
+.panel {
+  padding: 8px !important;
+  margin-top: 8px !important;
+  border-radius: 12px !important;
+}
+.panel h3 { margin-bottom: 8px !important; }
+.tools { gap: 6px !important; }
+.tool { padding: 8px !important; }
+footer { margin: 9px 0 4px !important; }
+
 </style></head>
 <body><main class="app">
 <header><div class="logo">⚡ PRITAM MODS ⚡</div><div class="brand">PRITAM <span>CALCULATOR</span></div><div class="tag">FAST · SMART · HACKER STYLE</div></header>
@@ -42,7 +72,7 @@ const basic=[['AC','danger','clear'],['DEL','danger','del'],['%','fn','percent']
 const sci=[['sin','fn','sin('],['cos','fn','cos('],['tan','fn','tan('],['√','fn','sqrt('],['asin','fn','asin('],['acos','fn','acos('],['atan','fn','atan('],['x²','fn','^2'],['log','fn','log('],['ln','fn','ln('],['π','fn','pi'],['e','fn','e'],['n!','fn','fact('],['^','op','^'],['(', 'op','('],[')','op',')'],['±','fn','neg']];
 function build(arr,id){$(id).innerHTML='';arr.forEach(([label,cls,val])=>{let b=document.createElement('button');b.className='key '+cls;b.textContent=label;b.onclick=()=>press(val);$(id).append(b)})}build(basic,'basicgrid');build(sci,'scigrid');
 let audioCtx=null;
-function beep(){if(!sound)return;try{let C=window.AudioContext||window.webkitAudioContext;if(!C)return;audioCtx=audioCtx||new C();if(audioCtx.state==='suspended')audioCtx.resume();let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='square';o.frequency.setValueAtTime(alt?740:560,audioCtx.currentTime);o.frequency.exponentialRampToValueAtTime(alt?420:330,audioCtx.currentTime+.045);g.gain.setValueAtTime(.045,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.075);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.08)}catch{}}
+function beep(){if(!sound)return;try{let C=window.AudioContext||window.webkitAudioContext;if(!C)return;audioCtx=audioCtx||new C();if(audioCtx.state==='suspended')audioCtx.resume();let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='square';o.frequency.setValueAtTime(alt?740:560,audioCtx.currentTime);o.frequency.exponentialRampToValueAtTime(alt?420:330,audioCtx.currentTime+.045);g.gain.setValueAtTime(.09,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.075);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.08)}catch{}}
 function buzz(){if(haptic&&navigator.vibrate)navigator.vibrate(12)}
 // One audible click for any interactive control in the app, including tabs/settings.
 document.addEventListener('click',e=>{if(e.target.closest('button') && !e.target.closest('.key'))beep();});
