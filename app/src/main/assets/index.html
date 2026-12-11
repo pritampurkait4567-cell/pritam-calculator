@@ -129,9 +129,39 @@ header::before {
  margin:0 auto 5px;
  filter:drop-shadow(0 0 12px #39ff14);
 }
-\n</style></head>
+\n
+/* PRITAM NEON CROWN LOGO */
+.logo {
+  font-size: 17px !important;
+  font-weight: 900 !important;
+  letter-spacing: 3px !important;
+  color: #baff9a !important;
+  text-shadow:
+    0 0 4px #39ff14,
+    0 0 12px #39ff14,
+    0 0 25px #00ff66,
+    2px 3px 0 #145b08 !important;
+  transform: perspective(300px) rotateX(8deg);
+  margin: 0 auto 8px !important;
+  filter: drop-shadow(0 0 12px #39ff14);
+}
+.logo::before {
+  content: "♛ ";
+  color: #ffe66d;
+  text-shadow: 0 0 8px #ffd700, 0 0 18px #39ff14;
+}
+.logo::after {
+  content: " ♛";
+  color: #ffe66d;
+  text-shadow: 0 0 8px #ffd700, 0 0 18px #39ff14;
+}
+.brand {
+  text-shadow: 0 0 10px #39ff14, 0 0 25px #00ff66 !important;
+}
+
+</style></head>
 <body><main class="app">
-<header><div class="logo">⚡ PRITAM MODS ⚡</div><div class="brand">PRITAM <span>CALCULATOR</span></div><div class="tag">FAST · SMART · HACKER STYLE</div></header>
+<header><div class="logo">PRITAM MODS</div><div class="brand">PRITAM <span>CALCULATOR</span></div><div class="tag">FAST · SMART · HACKER STYLE</div></header>
 <div class="toolbar"><button class="chip active" id="sound">🔊 Sound ON</button><button class="chip" id="vibe">📳 Haptic</button><button class="chip" id="deg">DEG</button><button class="chip" id="theme">🎨 Theme</button></div>
 <div class="display"><input class="expr" id="expr" aria-label="Expression" placeholder="Enter expression…" autocomplete="off"><div class="result" id="result">0</div><div class="mini"><span id="mode">STANDARD MODE</span><button class="chip" style="padding:4px 8px" id="copy">COPY RESULT</button></div></div>
 <div class="tabs"><button class="tab selected" data-panel="basic">Basic</button><button class="tab" data-panel="science">Scientific</button><button class="tab" data-panel="programmer">Programmer</button><button class="tab" data-panel="history">History</button><button class="tab" data-panel="tools">Tools</button></div>
